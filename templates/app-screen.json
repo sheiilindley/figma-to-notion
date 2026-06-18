@@ -1,0 +1,74 @@
+{
+  "name": "app-screen",
+  "description": "Mobile app or web app UI screen review",
+  "sections": [
+    {
+      "name": "Navigation & Header",
+      "checks": [
+        "Consistency with app-wide navigation patterns",
+        "Back/close affordance clear",
+        "Title accurately describes screen content",
+        "Status bar / safe area respected"
+      ],
+      "default_tag": "UX"
+    },
+    {
+      "name": "Primary Content Area",
+      "checks": [
+        "Information hierarchy supports primary task",
+        "Content is scannable (headings, spacing, grouping)",
+        "Data density appropriate for context",
+        "Empty state handled gracefully"
+      ],
+      "default_tag": "UX"
+    },
+    {
+      "name": "Interactive Elements",
+      "checks": [
+        "Touch targets minimum 44x44px",
+        "All states designed (default, hover, pressed, disabled)",
+        "Feedback on interaction (haptic, visual, audio)",
+        "Destructive actions have confirmation"
+      ],
+      "default_tag": "UX"
+    },
+    {
+      "name": "Error & Edge States",
+      "checks": [
+        "Error messages are helpful and actionable",
+        "Empty states guide user toward action",
+        "Offline/connectivity handling",
+        "Timeout and retry patterns"
+      ],
+      "default_tag": "UX"
+    },
+    {
+      "name": "Loading & Performance",
+      "checks": [
+        "Skeleton screens or loading indicators present",
+        "Perceived performance optimizations",
+        "Progressive content loading for long lists",
+        "Transition animations under 300ms"
+      ],
+      "default_tag": "UX"
+    },
+    {
+      "name": "Accessibility",
+      "checks": [
+        "Color contrast WCAG AA (4.5:1 body, 3:1 large text)",
+        "Screen reader flow logical",
+        "Focus order matches visual order",
+        "Dynamic content announces to assistive tech"
+      ],
+      "default_tag": "A11Y"
+    }
+  ],
+  "guardrails": [
+    "All interaction states must be designed (not just happy path)",
+    "Accessibility: WCAG AA minimum",
+    "Design system token usage (no hardcoded colors/spacing)",
+    "Consistent with platform conventions (iOS HIG / Material)"
+  ],
+  "max_notion_comments": 8,
+  "max_figma_comments": 15
+}

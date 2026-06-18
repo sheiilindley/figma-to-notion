@@ -1,0 +1,75 @@
+{
+  "name": "a11y-audit",
+  "description": "WCAG accessibility audit for any design type",
+  "sections": [
+    {
+      "name": "Color & Contrast",
+      "checks": [
+        "Body text contrast ratio >= 4.5:1 (WCAG AA)",
+        "Large text (18px+) contrast ratio >= 3:1",
+        "UI components and graphical objects >= 3:1",
+        "Information not conveyed by color alone",
+        "Focus indicators visible and sufficient contrast"
+      ],
+      "default_tag": "A11Y"
+    },
+    {
+      "name": "Touch & Click Targets",
+      "checks": [
+        "Interactive elements minimum 44x44px",
+        "Sufficient spacing between adjacent targets (8px+)",
+        "No overlapping hit areas",
+        "Targets reachable in thumb zone (mobile)"
+      ],
+      "default_tag": "A11Y"
+    },
+    {
+      "name": "Text & Readability",
+      "checks": [
+        "Minimum body text 16px (mobile) / 14px (desktop)",
+        "Line height >= 1.5x font size for body",
+        "Content readable at 200% zoom without horizontal scroll",
+        "No text embedded in images without alt text"
+      ],
+      "default_tag": "A11Y"
+    },
+    {
+      "name": "Images & Media",
+      "checks": [
+        "All meaningful images have alt text descriptions",
+        "Decorative images marked as such",
+        "Video has captions/transcripts",
+        "Animations respect prefers-reduced-motion"
+      ],
+      "default_tag": "A11Y"
+    },
+    {
+      "name": "Navigation & Focus",
+      "checks": [
+        "Logical tab/focus order matches visual layout",
+        "Skip navigation link present (web)",
+        "Focus trap only in modals/dialogs",
+        "Keyboard-only operation possible for all actions"
+      ],
+      "default_tag": "A11Y"
+    },
+    {
+      "name": "Forms & Inputs",
+      "checks": [
+        "All inputs have visible labels (not placeholder-only)",
+        "Error messages associated with specific fields",
+        "Required fields indicated (not by color alone)",
+        "Input format expectations communicated upfront"
+      ],
+      "default_tag": "A11Y"
+    }
+  ],
+  "guardrails": [
+    "WCAG 2.1 AA is the minimum standard",
+    "All feedback tagged [A11Y]",
+    "Include pass/fail per criterion in Notion comment",
+    "Reference specific WCAG success criteria numbers"
+  ],
+  "max_notion_comments": 3,
+  "max_figma_comments": 10
+}

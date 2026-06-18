@@ -1,0 +1,65 @@
+{
+  "name": "landing-page",
+  "description": "Web landing page, product page, or campaign destination review",
+  "sections": [
+    {
+      "name": "Above the Fold",
+      "checks": [
+        "Value proposition clear within 3 seconds",
+        "Primary CTA visible without scrolling",
+        "Hero image/video supports (not distracts from) message",
+        "Page load performance (image weight, animation complexity)"
+      ],
+      "default_tag": "UX"
+    },
+    {
+      "name": "Social Proof & Trust",
+      "checks": [
+        "Placement near decision points",
+        "Specificity (numbers, names, logos vs generic claims)",
+        "Relevance to target audience",
+        "Trust badges and security indicators present"
+      ],
+      "default_tag": "UX"
+    },
+    {
+      "name": "Conversion Hierarchy",
+      "checks": [
+        "Clear primary → secondary → tertiary CTA flow",
+        "One primary CTA per viewport",
+        "Sufficient spacing between competing actions",
+        "Consistent CTA styling throughout page"
+      ],
+      "default_tag": "UX"
+    },
+    {
+      "name": "Mobile Responsive",
+      "checks": [
+        "Touch targets minimum 44x44px",
+        "Content reflow maintains hierarchy",
+        "Images sized appropriately (no horizontal scroll)",
+        "Font sizes readable without zoom",
+        "Forms usable with mobile keyboards"
+      ],
+      "default_tag": "A11Y"
+    },
+    {
+      "name": "Footer & Legal",
+      "checks": [
+        "Navigation links present and functional",
+        "Required legal disclosures",
+        "Accessibility statement link",
+        "Privacy policy and terms links"
+      ],
+      "default_tag": "LEGAL"
+    }
+  ],
+  "guardrails": [
+    "One clear primary CTA per viewport",
+    "Mobile-first: flag any desktop-only patterns",
+    "Performance: flag imagery >500KB or complex animations",
+    "Accessibility: WCAG AA minimum"
+  ],
+  "max_notion_comments": 6,
+  "max_figma_comments": 12
+}

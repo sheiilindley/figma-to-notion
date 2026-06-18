@@ -1,0 +1,74 @@
+{
+  "name": "email-review",
+  "description": "Transactional, lifecycle, or marketing email design review",
+  "sections": [
+    {
+      "name": "Subject Line & Preheader",
+      "checks": [
+        "Transactional vs promotional framing",
+        "Personalization tokens present and correct",
+        "Character count within deliverability best practices",
+        "Preview text complements (not repeats) subject line"
+      ],
+      "default_tag": "COPY"
+    },
+    {
+      "name": "Hero (Headline + Body)",
+      "checks": [
+        "80/20 content balance (account/educational vs marketing)",
+        "Clear value proposition in first 3 seconds",
+        "Personalization where appropriate",
+        "Dynamic copy blocks for user state variants"
+      ],
+      "default_tag": "COPY"
+    },
+    {
+      "name": "CTAs",
+      "checks": [
+        "Action-oriented but not commerce-pushing (for transactional)",
+        "Single clear primary CTA per section",
+        "Button text specificity (avoid generic 'Learn More')",
+        "Variant-appropriate wording by user state"
+      ],
+      "default_tag": "UX"
+    },
+    {
+      "name": "Value Props / Body Modules",
+      "checks": [
+        "Educational framing over promotional claims",
+        "Dynamic content blocks by user state",
+        "Logical information hierarchy",
+        "Consistent tone across modules"
+      ],
+      "default_tag": "COPY"
+    },
+    {
+      "name": "Closing Module",
+      "checks": [
+        "App download positioning (tool, not deal-finder)",
+        "Imagery appropriateness (account UI vs product merchandising)",
+        "Secondary CTAs don't compete with primary",
+        "Footer compliance elements present"
+      ],
+      "default_tag": "BRAND"
+    },
+    {
+      "name": "Cross-Segment Consistency",
+      "checks": [
+        "Shared principles applied across all audience variants",
+        "Dynamic copy implementation plan is clear",
+        "No segment gets promotional framing if others are transactional",
+        "Fallback copy defined for missing personalization data"
+      ],
+      "default_tag": "UX"
+    }
+  ],
+  "guardrails": [
+    "80/20 rule: 80% account/educational, 20% marketing nudge",
+    "CAN-SPAM transactional classification compliance",
+    "No 'spending limit' or 'line of credit' language",
+    "Dynamic copy for: active loan, no loan, unknown PP, has PP states"
+  ],
+  "max_notion_comments": 8,
+  "max_figma_comments": 15
+}
