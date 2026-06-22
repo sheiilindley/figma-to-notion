@@ -600,6 +600,39 @@ python3 ~/.cursor/skills/figma-comment/scripts/figma_comment.py status --file-ke
 
 Post a digest to Slack with open comment counts per file.
 
+### "Summarize action items for [person]"
+
+**Trigger:** User asks who owns what, or for a per-person action-item list from a consolidated comments section — e.g. "summarize the action items for George (copywriter) and Rawa (designer)", "what's on the designer's plate?", "give me a bulleted to-do list per owner".
+
+Produce an owner-grouped, bulleted summary of action items pulled from the consolidated comments — **don't post anything**, this is a read-only reporting workflow.
+
+1. **Fetch the consolidated comments.** Use `notion-fetch` on the page/database URL. If the consolidated section is an inline database (look for a `<database url=... data-source-url="collection://...">` tag), fetch the data source to get its schema, then `notion-query-data-sources` to pull every row:
+
+```
+CallMcpTool → user-notion → notion-query-data-sources
+  {
+    data: {
+      data_source_urls: ["collection://<uuid>"],
+      query: "SELECT \"Comment\", \"Category\", \"Asset\", \"Owner\", \"Status\", \"Round\", \"Notes\", \"Commenter\" FROM \"collection://<uuid>\""
+    }
+  }
+```
+
+   In **page mode** (no database), read the comments via `include_discussions: true` and treat the @mentioned person on each comment as its owner.
+
+2. **Resolve people to Notion user IDs.** The `Owner`/`Commenter` fields hold user IDs (e.g. `user://<uuid>`). Map the names the user gave (e.g. "George", "Rawa") to IDs using the page's `Copywriter`/`Designer` properties or `team-roster.json`; fall back to `notion-get-users` by name. A comment can be co-owned — include it under every owner listed.
+
+3. **Group and classify.** For each requested person, list their items grouped by status:
+   - **Open / needs action** — `Status` is `Open` (or not `Addressed`/`Approved`).
+   - **Shared with [other person]** — co-owned items, called out so it's clear it's a joint task.
+   - **Already addressed** — `Addressed`/`Approved`/`Answered`, listed briefly so they know it's done unless reopened.
+
+   For each item give a one-line actionable summary (pull the concrete ask from `Comment` + `Notes`), and tag the asset (e.g. Email A) and category (Copy, Legal, etc.) where useful.
+
+4. **Surface blocking dependencies.** Note any open items owned by *other* people that gate the requested person's work (e.g. a PM still owes merchant recs or legal disclosure language), so the summary is actionable rather than siloed.
+
+5. **Offer next steps** — e.g. write the per-person to-dos back to the database (`Status`/`Owner` via `notion-update-page`) or post the summary to Slack — but only on request.
+
 ## Example prompts
 
 | User says | Input mode | Agent does |
@@ -614,6 +647,7 @@ Post a digest to Slack with open comment counts per file.
 | "What's still open from my review?" | — | `diff --author` → status update |
 | "Consolidate everyone's feedback on this file" | — | `consolidate` → grouped entries |
 | "Review v2 — what changed since my last feedback?" | — | `diff` → delta-only review |
+| "Summarize the action items for George and Rawa" | — | Query consolidated comments → group by owner → bulleted per-person to-do list (read-only) |
 
 ## Comment quality guidelines
 
